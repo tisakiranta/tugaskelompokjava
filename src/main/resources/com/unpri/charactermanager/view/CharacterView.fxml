@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            prefWidth="900"
+            prefHeight="600"
+            style="-fx-background-color: #10121F;">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="16" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <Label text="Character Manager"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="countLabel"
+                   text="0 karakter"
+                   style="-fx-text-fill: #66D9EF;
+                          -fx-font-size: 15px;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- FORM TAMBAH KARAKTER -->
+    <left>
+        <VBox spacing="8" prefWidth="250"
+              style="-fx-background-color: #1C2033;">
+
+            <padding>
+                <Insets top="15" right="16" bottom="15" left="16"/>
+            </padding>
+
+            <Label text="Tambah Karakter"
+                   style="-fx-font-size: 18px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Nama:" style="-fx-text-fill: white;"/>
+
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama..."
+                       onAction="#handleSave"/>
+
+            <Label text="Role:" style="-fx-text-fill: white;"/>
+
+            <ComboBox fx:id="typeCombo"
+                      maxWidth="Infinity"/>
+
+            <Label text="Level:" style="-fx-text-fill: white;"/>
+
+            <Spinner fx:id="levelSpinner"
+                     editable="true"
+                     maxWidth="Infinity"/>
+
+            <Label fx:id="messageLabel"
+                   text=" "
+                   wrapText="true"
+                   style="-fx-font-size: 12px;"/>
+
+            <Button text="Simpan"
+                    maxWidth="Infinity"
+                    onAction="#handleSave"
+                    style="-fx-background-color: #FFD166;
+                           -fx-text-fill: #10121F;
+                           -fx-font-weight: bold;
+                           -fx-cursor: hand;"/>
+
+            <Button text="Reset"
+                    maxWidth="Infinity"
+                    onAction="#handleReset"
+                    style="-fx-background-color: #414761;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+        </VBox>
+    </left>
+
+    <!-- DAFTAR KARTU KARAKTER -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #10121F;
+                           -fx-background-color: #10121F;">
+
+            <content>
+                <VBox fx:id="cardsBox"
+                      spacing="10"
+                      style="-fx-background-color: #10121F;">
+
+                    <padding>
+                        <Insets top="15" right="20"
+                                bottom="15" left="20"/>
+                    </padding>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
+    </center>
+
+    <!-- STATUS BAR -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #252B40;">
+
+            <padding>
+                <Insets top="10" right="20"
+                        bottom="10" left="20"/>
+            </padding>
+
+            <Label fx:id="statusLabel"
+                   text="Siap"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
